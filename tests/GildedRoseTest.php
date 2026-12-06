@@ -10,6 +10,13 @@ use PHPUnit\Framework\TestCase;
 
 class GildedRoseTest extends TestCase
 {
+    public function testConstructorRejectsValuesThatAreNotItems(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new GildedRose([new \stdClass()]);
+    }
+
     /**
      * @dataProvider itemBehaviorCases
      */
@@ -19,8 +26,7 @@ class GildedRoseTest extends TestCase
         int $initialQuality,
         int $expectedSellIn,
         int $expectedQuality
-    ): void
-    {
+    ): void {
         $items = [new Item($name, $initialSellIn, $initialQuality)];
         $gildedRose = new GildedRose($items);
 

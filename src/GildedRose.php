@@ -12,6 +12,11 @@ final class GildedRose
     public function __construct(
         private array $items
     ) {
+        foreach ($this->items as $item) {
+            if (! ($item instanceof Item)) {
+                throw new \InvalidArgumentException('Every inventory entry must be an Item.');
+            }
+        }
     }
 
     public function updateQuality(): void

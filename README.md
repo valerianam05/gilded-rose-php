@@ -1,36 +1,12 @@
-# GildedRose Kata - PHP Version
-
-See the [top level readme](../README.md) for general information about this exercise. This is the PHP version of the
-GildedRose Kata.
+# Gilded Rose Kata - PHP
 
 ## Installation
 
-The kata uses:
-
-- [8.0+](https://www.php.net/downloads.php)
-- [Composer](https://getcomposer.org)
-
-Recommended:
-
-- [Git](https://git-scm.com/downloads)
-
-See [GitHub cloning a repository](https://help.github.com/en/articles/cloning-a-repository) for details on how to
-create a local copy of this project on your computer.
-
-```sh
-git clone git@github.com:emilybache/GildedRose-Refactoring-Kata.git
-```
-
-or
+Requirements: PHP 8.0 or later, Composer, and Git to clone the repository.
 
 ```shell script
-git clone https://github.com/emilybache/GildedRose-Refactoring-Kata.git
-```
-
-Install all the dependencies using composer
-
-```shell script
-cd ./GildedRose-Refactoring-Kata/php
+git clone https://github.com/valerianam05/gilded-rose-php.git
+cd gilded-rose-php
 composer install
 ```
 
@@ -45,16 +21,19 @@ The project uses composer to install:
 
 ## Folders
 
-- `src` - contains the two classes:
-    - `Item.php` - this class should not be changed
-    - `GildedRose.php` - this class needs to be refactored, and the new feature added
-- `tests` - contains the tests
-    - `GildedRoseTest.php` - starter test.
-        - Tip: ApprovalTests has been included as a dev dependency, see the PHP version of
-          the [Theatrical Players Refactoring Kata](https://github.com/emilybache/Theatrical-Players-Refactoring-Kata/)
-          for an example
-- `Fixture`
-    - `texttest_fixture.php` this could be used by an ApprovalTests, or run from the command line
+- `src` - contains the item model, inventory updater, and item-specific updater classes.
+- `tests` - contains characterization tests, Conjured behavior tests, and approved snapshots.
+- `fixtures` - contains `texttest_fixture.php`, which prints sample inventory state over multiple days.
+
+## Design
+
+`GildedRose` validates that its inventory contains only `Item` instances, then delegates each update to an `ItemUpdater`
+selected by `ItemUpdaterFactory`. `BaseItemUpdater` shares the daily update sequence and quality bounds; specialized
+updaters implement the rules for Aged Brie, backstage passes, and Sulfuras.
+
+Items whose names start with `Conjured` use the degrading updater with twice the ordinary quality loss. Other unrecognized
+names intentionally use the ordinary degrading behavior, as required by the kata. `Item` remains the data model and is
+not modified by this implementation.
 
 ## Fixture
 
@@ -97,8 +76,7 @@ The [XDEbug](https://xdebug.org/download) extension is required for generating t
 
 ## Code Standard
 
-Easy Coding Standard (ECS) is configured for style and code standards, **PSR-12** is used. The current code is not upto
-standard!
+Easy Coding Standard (ECS) is configured for style checks.
 
 ### Check Code
 
