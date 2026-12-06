@@ -49,4 +49,32 @@ class GildedRoseTest extends TestCase
             'expired sulfuras unchanged' => ['Sulfuras, Hand of Ragnaros', -1, 80, -1, 80],
         ];
     }
+
+    /**
+     * @dataProvider conjuredBehaviorCases
+     */
+    public function testConjuredItemsDegradeTwiceAsFast(
+        int $initialSellIn,
+        int $initialQuality,
+        int $expectedSellIn,
+        int $expectedQuality
+    ): void {
+        $items = [new Item('Conjured Mana Cake', $initialSellIn, $initialQuality)];
+        $gildedRose = new GildedRose($items);
+
+        $gildedRose->updateQuality();
+
+        $this->assertSame($expectedSellIn, $items[0]->sellIn);
+        $this->assertSame($expectedQuality, $items[0]->quality);
+    }
+
+    public function conjuredBehaviorCases(): array
+    {
+        return [
+            'before sell date loses two quality' => [10, 20, 9, 18],
+            'after sell date loses four quality' => [0, 20, -1, 16],
+            'quality never drops below zero' => [0, 1, -1, 0],
+            'zero quality stays at zero' => [10, 0, 9, 0],
+        ];
+    }
 }
